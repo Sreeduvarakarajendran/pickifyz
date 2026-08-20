@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  imageUrl    String
+  OrderItem   OrderItem[]
+}
+
+model Coupon {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique
+  discountPercent Float
+  isActive        Boolean  @default(true)
+  Order           Order[]
+}
+
+model Order {
+  id          Int         @id @default(autoincrement())
+  totalAmount Float
+  couponId    Int?
+  coupon      Coupon?     @relation(fields: [couponId], references: [id])
+  status      String      @default("PENDING")
+  createdAt   DateTime    @default(now())
+  items       OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Float
+}
+
+model Letter {
+  id        Int      @id @default(autoincrement())
+  sender    String
+  content   String
+  createdAt DateTime @default(now())
+}

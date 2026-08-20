@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Production / Build
+dist/
+**/dist/
+build/
+
+# Environment variables
+.env
+**/.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+dev.db
+backend/dev.db
+
+# OS / Editor / Tool directories and files
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+.agents/
+.claude/
+.windsurf/
+**/.agents/
+**/.claude/
+**/.windsurf/
+
+# Logs
+*.log
+logs/
